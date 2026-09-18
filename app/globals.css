@@ -84,24 +84,24 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #0c0716;
+  --foreground: #ede8fa;
+  --card: #160d2b;
+  --card-foreground: #ede8fa;
+  --popover: #160d2b;
+  --popover-foreground: #ede8fa;
+  --primary: #a78bfa;
+  --primary-foreground: #0c0716;
+  --secondary: #1e1238;
+  --secondary-foreground: #ede8fa;
+  --muted: #1e1238;
+  --muted-foreground: #a99cc7;
+  --accent: #1e1238;
+  --accent-foreground: #ede8fa;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: rgba(196, 160, 255, 0.14);
+  --input: rgba(196, 160, 255, 0.18);
+  --ring: #c084fc;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -125,6 +125,24 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
+  ::selection {
+    background: rgba(192, 132, 252, 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid #c084fc;
+    outline-offset: 2px;
+  }
+}
+
+@utility hero-beam {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(192, 132, 252, 0.16), transparent 70%),
+    linear-gradient(rgba(196, 160, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 160, 255, 0.05) 1px, transparent 1px);
+  background-size:
+    auto,
+    32px 32px,
+    32px 32px;
 }
