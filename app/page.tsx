@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -5,20 +7,49 @@ import {
   Code2,
   Container,
   Cpu,
-  LayoutGrid,
   Mail,
   MapPin,
+  Moon,
   Rocket,
   Sparkles,
-  Terminal,
-  User,
+  Sun,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import AnimatedContent from "@/components/AnimatedContent";
+import CountUp from "@/components/CountUp";
+import ElectricBorder from "@/components/ElectricBorder";
+import LogoLoop from "@/components/LogoLoop";
+import Masonry from "@/components/Masonry";
+import StarBorder from "@/components/StarBorder";
+import TextType from "@/components/TextType";
 
 const stats = [
-  { value: "5+", label: "years shipping" },
-  { value: "40+", label: "projects delivered" },
-  { value: "3", label: "domains — web · devops · ai" },
+  { value: 5, suffix: "+", label: "years shipping" },
+  { value: 40, suffix: "+", label: "projects delivered" },
+  { value: 3, suffix: "", label: "domains — web · devops · ai" },
 ];
+
+const tickerLogos = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind",
+  "Node.js",
+  "PostgreSQL",
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "Terraform",
+  "RAG",
+  "Agents",
+  "Python",
+].map((t) => ({
+  node: (
+    <span className="font-mono text-xs tracking-widest text-muted-foreground">
+      {t} <span className="ml-6 text-primary">✦</span>
+    </span>
+  ),
+}));
 
 const skillGroups = [
   {
@@ -65,7 +96,7 @@ const projects = [
     title: "Edge SaaS starter",
     body: "Multi-tenant Next.js starter with auth, billing, and Postgres. Deploys to the edge in minutes.",
     tags: ["Next.js", "Stripe", "Postgres"],
-    thumb: "from-violet-600 via-purple-600 to-fuchsia-500",
+    thumb: "/assets/thum1.jpg",
     icon: Rocket,
   },
   {
@@ -73,7 +104,7 @@ const projects = [
     title: "GitOps delivery platform",
     body: "Preview env per PR, zero-downtime rollouts, and cost dashboards across clusters.",
     tags: ["Kubernetes", "Actions", "AWS"],
-    thumb: "from-indigo-600 via-violet-600 to-purple-500",
+    thumb: "/assets/thum2.jpg",
     icon: Container,
   },
   {
@@ -81,7 +112,7 @@ const projects = [
     title: "Docs copilot",
     body: "RAG assistant over product docs with citations, feedback loop, and sub-2s latency.",
     tags: ["RAG", "Agents", "Evals"],
-    thumb: "from-purple-600 via-fuchsia-600 to-pink-500",
+    thumb: "/assets/thum3.jpg",
     icon: Sparkles,
   },
   {
@@ -89,7 +120,7 @@ const projects = [
     title: "Realtime analytics board",
     body: "Streaming dashboards with edge caching — 100k events/min without breaking a sweat.",
     tags: ["Node.js", "Redis", "Charts"],
-    thumb: "from-violet-700 via-purple-700 to-indigo-500",
+    thumb: "/assets/thum4.jpg",
     icon: Cpu,
   },
 ];
@@ -121,13 +152,14 @@ const experience = [
   },
 ];
 
-const gallery = [
-  { title: "dashboard / dark", icon: LayoutGrid, thumb: "from-violet-600 via-purple-700 to-[#0C0716]" },
-  { title: "terminal / deploys", icon: Terminal, thumb: "from-purple-700 via-[#2a1652] to-[#0C0716]" },
-  { title: "pipeline / green", icon: Container, thumb: "from-fuchsia-600 via-purple-700 to-[#0C0716]" },
-  { title: "agent / graph", icon: Sparkles, thumb: "from-indigo-600 via-violet-700 to-[#0C0716]" },
-  { title: "profile / portrait", icon: User, thumb: "from-purple-500 via-fuchsia-600 to-[#0C0716]" },
-  { title: "shipped / launch", icon: Rocket, thumb: "from-violet-500 via-purple-600 to-indigo-800" },
+const galleryItems = [
+  { id: "g1", img: "/assets/pic1.jpg", url: "#gallery", height: 640, label: "profile / portrait" },
+  { id: "g2", img: "/assets/thum1.jpg", url: "#gallery", height: 480, label: "dashboard / dark" },
+  { id: "g3", img: "/assets/pic2.jpg", url: "#gallery", height: 720, label: "terminal / deploys" },
+  { id: "g4", img: "/assets/thum2.jpg", url: "#gallery", height: 560, label: "pipeline / green" },
+  { id: "g5", img: "/assets/pic3.jpg", url: "#gallery", height: 600, label: "agent / graph" },
+  { id: "g6", img: "/assets/thum3.jpg", url: "#gallery", height: 520, label: "shipped / launch" },
+  { id: "g7", img: "/assets/thum4.jpg", url: "#gallery", height: 680, label: "realtime / board" },
 ];
 
 function Eyebrow({ children }: { children: string }) {
@@ -137,6 +169,44 @@ function Eyebrow({ children }: { children: string }) {
 }
 
 export default function Home() {
+  // ponytail: single rAF-throttled listener drives the timeline fill
+  const listRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [dark, setDark] = useState(true);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {}
+  };
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = listRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        setProgress(
+          Math.min(Math.max((window.innerHeight * 0.65 - rect.top) / rect.height, 0), 1)
+        );
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   return (
     <div className="flex min-h-full flex-col bg-background font-sans text-foreground">
       {/* nav */}
@@ -152,12 +222,22 @@ export default function Home() {
             <a href="#experience" className="transition-colors hover:text-foreground">experience</a>
             <a href="#gallery" className="transition-colors hover:text-foreground">gallery</a>
           </div>
-          <a
-            href="#contact"
-            className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
-          >
-            Hire me
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+            >
+              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </button>
+            <a
+              href="#contact"
+              className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+            >
+              Hire me
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -166,19 +246,36 @@ export default function Home() {
         <section className="hero-beam relative -mx-6 px-6 pt-24 pb-14 sm:pt-32">
           <Eyebrow>{"// hello world — i'm a software engineer"}</Eyebrow>
           <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            I build for the web, ship to the cloud, and work with AI.
+            I build{" "}
+            <TextType
+              as="span"
+              className="text-primary"
+              text={["for the web,", "for the cloud,", "with AI."]}
+              typingSpeed={55}
+              deletingSpeed={28}
+              pauseDuration={1800}
+              cursorCharacter="_"
+              cursorClassName="text-primary"
+            />
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">
             Full-stack delivery end to end: polished interfaces, automated infrastructure, and
             LLM features that hold up in production — not just in demos.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
+            <StarBorder
+              as="a"
               href="#projects"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+              color="#B07D4F"
+              backgroundColor="#B07D4F"
+              textColor="#17100A"
+              borderColor="rgba(176, 125, 79, 0.14)"
+              className="rounded-full"
             >
-              View projects <ArrowRight className="size-4" />
-            </a>
+              <span className="inline-flex items-center gap-2 text-sm font-medium">
+                View projects <ArrowRight className="size-4" />
+              </span>
+            </StarBorder>
             <a
               href="#contact"
               className="inline-flex h-11 items-center justify-center rounded-full border border-border px-6 text-sm font-medium transition-colors hover:border-primary/40 hover:bg-secondary"
@@ -186,21 +283,32 @@ export default function Home() {
               Get in touch
             </a>
           </div>
-          <dl className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-10 -ml-1 opacity-80">
+            <LogoLoop
+              logos={tickerLogos}
+              speed={40}
+              gap={24}
+              logoHeight={16}
+              fadeOut
+              ariaLabel="Tech stack ticker"
+            />
+          </div>
+          <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {stats.map((s) => (
               <div key={s.label} className="rounded-2xl border border-border bg-card p-4">
                 <dt className="order-2 mt-1 font-mono text-[11px] tracking-widest text-muted-foreground">
                   {s.label}
                 </dt>
                 <dd className="order-1 text-3xl font-semibold tracking-tight text-primary">
-                  {s.value}
+                  <CountUp to={s.value} duration={1.6} />
+                  {s.suffix}
                 </dd>
               </div>
             ))}
           </dl>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs tracking-widest text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#C084FC]" />
+              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#B07D4F]" />
               open to work
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -211,13 +319,16 @@ export default function Home() {
 
         {/* ABOUT */}
         <section id="about" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <Eyebrow>{"// about"}</Eyebrow>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Ship calmly, measure everything.
-          </h2>
+          <AnimatedContent distance={40} duration={0.7}>
+            <Eyebrow>{"// about"}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Ship calmly, measure everything.
+            </h2>
+          </AnimatedContent>
           <div className="mt-8 grid gap-6 sm:grid-cols-[240px_1fr]">
-            <div className="rounded-2xl border border-border bg-card p-6 text-center">
-              <div className="mx-auto flex size-20 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-600 font-mono text-xl font-bold text-white shadow-[0_0_40px_-10px_#C084FC]">
+            <AnimatedContent distance={40} duration={0.7}>
+              <div className="rounded-2xl border border-border bg-card p-6 text-center">
+              <div className="mx-auto flex size-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#B07D4F] to-[#7A5230] font-mono text-xl font-bold text-white shadow-[0_0_40px_-10px_#B07D4F]">
                 SE
               </div>
               <p className="mt-4 font-semibold">Software Engineer</p>
@@ -225,11 +336,13 @@ export default function Home() {
                 web · devops · ai
               </p>
               <div className="mt-4 flex items-center justify-center gap-2 font-mono text-[11px] tracking-widest text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#C084FC]" />
+                <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#B07D4F]" />
                 available now
+                </div>
               </div>
-            </div>
-            <div>
+            </AnimatedContent>
+            <AnimatedContent distance={40} duration={0.7} delay={0.1}>
+              <div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground">
                 I like owning the whole path — UI, API, pipeline, and the model call in between.
                 My default is small diffs, boring infra, and features with metrics attached.
@@ -251,21 +364,24 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
+              </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* SKILLS */}
         <section id="skills" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <Eyebrow>{"// skills"}</Eyebrow>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Three hats, one workflow.
-          </h2>
+          <AnimatedContent distance={40} duration={0.7}>
+            <Eyebrow>{"// skills"}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Three hats, one workflow.
+            </h2>
+          </AnimatedContent>
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {skillGroups.map((s) => (
+            {skillGroups.map((s, i) => (
+              <AnimatedContent key={s.title} distance={40} duration={0.7} delay={(i % 3) * 0.1}>
               <article
-                key={s.title}
-                className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#C084FC]"
+                className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#B07D4F]"
               >
                 <s.icon className="size-5 text-primary" />
                 <p className="mt-4 font-mono text-[11px] tracking-widest text-muted-foreground">
@@ -282,7 +398,7 @@ export default function Home() {
                       </div>
                       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-secondary">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-400"
+                          className="h-full rounded-full bg-gradient-to-r from-[#B07D4F] to-[#D2A679]"
                           style={{ width: `${b.level}%` }}
                         />
                       </div>
@@ -300,31 +416,40 @@ export default function Home() {
                   ))}
                 </ul>
               </article>
+              </AnimatedContent>
             ))}
           </div>
         </section>
 
         {/* PROJECTS */}
         <section id="projects" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <Eyebrow>{"// projects"}</Eyebrow>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Selected builds.</h2>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1 font-mono text-xs tracking-widest text-primary hover:underline"
-            >
-              request full case studies <ArrowUpRight className="size-3.5" />
-            </a>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {projects.map((p) => (
+          <AnimatedContent distance={40} duration={0.7}>
+            <Eyebrow>{"// projects"}</Eyebrow>
+            <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Selected builds.</h2>
               <a
-                key={p.index}
                 href="#contact"
-                className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#C084FC]"
+                className="inline-flex items-center gap-1 font-mono text-xs tracking-widest text-primary hover:underline"
               >
-                <div className={`relative h-36 bg-gradient-to-br ${p.thumb}`}>
-                  <div className="hero-beam absolute inset-0 opacity-60" />
+                request full case studies <ArrowUpRight className="size-3.5" />
+              </a>
+            </div>
+          </AnimatedContent>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {projects.map((p, i) => (
+              <AnimatedContent key={p.index} distance={40} duration={0.7} delay={(i % 2) * 0.1}>
+              <a
+                href="#contact"
+                className="group block overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#B07D4F]"
+              >
+                <div className="relative h-44 overflow-hidden">
+                  <img
+                    src={p.thumb}
+                    alt={`${p.title} thumbnail`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="hero-beam absolute inset-0 opacity-40" />
                   <p.icon className="absolute bottom-4 left-4 size-6 text-white/90" />
                   <span className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/30 px-2.5 py-0.5 font-mono text-[11px] tracking-widest text-white">
                     {p.index}
@@ -348,76 +473,81 @@ export default function Home() {
                   </ul>
                 </div>
               </a>
+              </AnimatedContent>
             ))}
           </div>
         </section>
 
         {/* EXPERIENCE */}
         <section id="experience" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <Eyebrow>{"// experience"}</Eyebrow>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Where I&apos;ve shipped.
-          </h2>
-          <ol className="mt-8 flex flex-col gap-0">
-            {experience.map((e, i) => (
-              <li key={e.role} className="relative flex gap-4 pb-8 last:pb-0">
-                {i < experience.length - 1 && (
-                  <span className="absolute top-8 left-[7px] h-[calc(100%-24px)] w-px bg-border" />
-                )}
-                <span className="mt-1.5 size-[15px] shrink-0 rounded-full border-2 border-primary bg-background shadow-[0_0_12px_1px_#C084FC]" />
-                <div className="flex-1 rounded-2xl border border-border bg-card p-5">
-                  <p className="font-mono text-[11px] tracking-widest text-primary">{e.period}</p>
-                  <h3 className="mt-1 font-semibold">
-                    {e.role} <span className="font-normal text-muted-foreground">· {e.company}</span>
-                  </h3>
-                  <ul className="mt-3 flex flex-col gap-1.5 text-sm leading-6 text-muted-foreground">
-                    {e.points.map((pt) => (
-                      <li key={pt} className="flex gap-2">
-                        <Briefcase className="mt-1 size-3.5 shrink-0 text-primary/70" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <AnimatedContent distance={40} duration={0.7}>
+            <Eyebrow>{"// experience"}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Where I&apos;ve shipped.
+            </h2>
+          </AnimatedContent>
+          <div ref={listRef} className="relative mt-8">
+            <div className="absolute top-2 bottom-2 left-4 w-px bg-border sm:left-1/2 sm:-translate-x-1/2" />
+            <div
+              className="absolute top-2 left-4 w-px bg-gradient-to-b from-[#B07D4F] to-[#D2A679] shadow-[0_0_12px_1px_#B07D4F] sm:left-1/2 sm:-translate-x-1/2"
+              style={{ height: `calc(${progress * 100}% - ${progress * 16}px)` }}
+            />
+            <ol className="flex flex-col">
+              {experience.map((e, i) => (
+                <li
+                  key={e.role}
+                  className="relative pb-8 pl-12 last:pb-0 sm:grid sm:grid-cols-2 sm:gap-12 sm:pl-0"
+                >
+                  <span className="absolute top-1.5 left-4 size-3.5 -translate-x-1/2 rounded-full border-2 border-primary bg-background shadow-[0_0_12px_1px_#B07D4F] sm:left-1/2" />
+                  <AnimatedContent
+                    className={i % 2 === 0 ? "sm:col-start-1" : "sm:col-start-2"}
+                    direction="horizontal"
+                    reverse={i % 2 === 0}
+                    distance={60}
+                    duration={0.7}
+                  >
+                    <div className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#B07D4F]">
+                      <p className="font-mono text-[11px] tracking-widest text-primary">{e.period}</p>
+                      <h3 className="mt-1 font-semibold">
+                        {e.role} <span className="font-normal text-muted-foreground">· {e.company}</span>
+                      </h3>
+                      <ul className="mt-3 flex flex-col gap-1.5 text-sm leading-6 text-muted-foreground">
+                        {e.points.map((pt) => (
+                          <li key={pt} className="flex gap-2">
+                            <Briefcase className="mt-1 size-3.5 shrink-0 text-primary/70" />
+                            {pt}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </AnimatedContent>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* GALLERY */}
         <section id="gallery" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <Eyebrow>{"// gallery"}</Eyebrow>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Moments, mockups & machines.
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-            A CSS-only stand-in gallery — swap any tile&apos;s thumb div for{" "}
-            <code className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[0.9em] text-primary">
-              next/image
-            </code>{" "}
-            when real shots are ready.
-          </p>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {gallery.map((g) => (
-              <figure
-                key={g.title}
-                className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40 hover:shadow-[0_0_40px_-12px_#C084FC]"
-              >
-                <div className={`relative aspect-square bg-gradient-to-br ${g.thumb}`}>
-                  <div className="hero-beam absolute inset-0 opacity-50" />
-                  <g.icon className="absolute top-1/2 left-1/2 size-7 -translate-x-1/2 -translate-y-1/2 text-white/80 transition-transform group-hover:scale-110" />
-                </div>
-                <figcaption className="px-3 py-2.5 font-mono text-[11px] tracking-widest text-muted-foreground">
-                  {g.title}
-                </figcaption>
-              </figure>
-            ))}
+          <AnimatedContent distance={40} duration={0.7}>
+            <Eyebrow>{"// gallery"}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Moments, mockups & machines.
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+              Real shots in a staggered wall — hover to zoom, click any tile to open it.
+            </p>
+          </AnimatedContent>
+          <div className="mt-8 min-h-[320px]">
+            <Masonry items={galleryItems} />
           </div>
         </section>
 
         {/* CONTACT */}
         <section id="contact" className="scroll-mt-20 border-t border-border py-16 sm:py-20">
-          <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card p-8 text-center shadow-[0_0_60px_-20px_#C084FC] sm:p-12">
+          <AnimatedContent distance={40} duration={0.7}>
+          <ElectricBorder color="#B07D4F" speed={0.6} chaos={0.08} borderRadius={18}>
+            <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card p-8 text-center shadow-[0_0_60px_-20px_#B07D4F] sm:p-12">
             <div className="hero-beam absolute inset-0" />
             <div className="relative">
               <Eyebrow>{"// contact"}</Eyebrow>
@@ -429,12 +559,19 @@ export default function Home() {
                 done.
               </p>
               <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
+                <StarBorder
+                  as="a"
                   href="mailto:hello@example.com"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+                  color="#B07D4F"
+                  backgroundColor="#B07D4F"
+                  textColor="#17100A"
+                  borderColor="rgba(176, 125, 79, 0.14)"
+                  className="rounded-full"
                 >
-                  <Mail className="size-4" /> hello@example.com
-                </a>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium">
+                    <Mail className="size-4" /> hello@example.com
+                  </span>
+                </StarBorder>
                 <div className="flex gap-2 font-mono text-xs tracking-widest">
                   <a
                     href="https://github.com"
@@ -452,12 +589,14 @@ export default function Home() {
               </div>
             </div>
           </div>
+          </ElectricBorder>
+          </AnimatedContent>
         </section>
       </main>
 
       <footer className="border-t border-border">
         <div className="mx-auto flex w-full max-w-4xl flex-col gap-2 px-6 py-6 font-mono text-xs tracking-widest text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <span>se:// — designed in the dark, lit in purple</span>
+          <span>se:// — warm browns, light & dark</span>
           <span>web · devops · ai</span>
         </div>
       </footer>
