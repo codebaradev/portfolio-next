@@ -3,23 +3,23 @@
 import { ArrowUpRight } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Chip, Eyebrow, Section } from "@/components/site";
-import { projects } from "@/lib/content";
+import { projects, sectionHeadings } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
   return (
     <Section id="projects">
       <AnimatedContent distance={40} duration={0.7}>
-        <Eyebrow>{"// projects"}</Eyebrow>
+        <Eyebrow>{sectionHeadings.projects.eyebrow}</Eyebrow>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Selected builds.
+            {sectionHeadings.projects.title}
           </h2>
           <a
             href="#contact"
             className="inline-flex items-center gap-1 font-mono text-xs tracking-widest text-primary hover:underline"
           >
-            request full case studies <ArrowUpRight className="size-3.5" />
+            {sectionHeadings.projects.cta} <ArrowUpRight className="size-3.5" />
           </a>
         </div>
       </AnimatedContent>

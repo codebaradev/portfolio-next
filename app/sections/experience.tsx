@@ -4,7 +4,7 @@ import { Briefcase } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Section, SectionHeading } from "@/components/site";
-import { experience } from "@/lib/content";
+import { experience, sectionHeadings } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
@@ -41,7 +41,7 @@ export function Experience() {
   return (
     <Section id="experience">
       <AnimatedContent distance={40} duration={0.7}>
-        <SectionHeading eyebrow="// experience" title="Where I've shipped." />
+        <SectionHeading eyebrow={sectionHeadings.experience.eyebrow} title={sectionHeadings.experience.title} />
       </AnimatedContent>
       <div ref={listRef} className="relative mt-8">
         <div className="absolute top-2 bottom-2 left-4 w-px bg-border sm:left-1/2 sm:-translate-x-1/2" />

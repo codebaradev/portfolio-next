@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navLinks } from "@/lib/content";
+import { navLinks, profile, site } from "@/lib/content";
 
 export function SiteNav() {
   const [dark, setDark] = useState(true);
@@ -21,8 +21,15 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <nav className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-6">
-        <a href="#top" className="font-mono text-xs tracking-widest text-primary">
-          se://
+        <a href="#top" className="flex items-center gap-2 font-mono text-xs tracking-widest text-primary">
+          <img
+            src={profile.image}
+            alt={profile.alt}
+            width={24}
+            height={24}
+            className="size-6 rounded-full border border-border object-cover"
+          />
+          {site.brand}
         </a>
         <div className="hidden items-center gap-5 font-mono text-xs tracking-widest text-muted-foreground lg:flex">
           {navLinks.map((l) => (
@@ -44,7 +51,7 @@ export function SiteNav() {
             href="#contact"
             className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
           >
-            Hire me
+            {site.hireCta}
           </a>
         </div>
       </nav>
@@ -56,8 +63,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-2 px-6 py-6 font-mono text-xs tracking-widest text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>se:// — warm browns, light & dark</span>
-        <span>web · devops · ai</span>
+        <span>{site.footerLeft}</span>
+        <span>{site.footerRight}</span>
       </div>
     </footer>
   );

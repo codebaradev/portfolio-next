@@ -2,14 +2,14 @@
 
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Chip, Section, SectionHeading } from "@/components/site";
-import { skillGroups } from "@/lib/content";
+import { sectionHeadings, skillGroups } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 export function Skills() {
   return (
     <Section id="skills">
       <AnimatedContent distance={40} duration={0.7}>
-        <SectionHeading eyebrow="// skills" title="Three hats, one workflow." />
+        <SectionHeading eyebrow={sectionHeadings.skills.eyebrow} title={sectionHeadings.skills.title} />
       </AnimatedContent>
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {skillGroups.map((s, i) => (

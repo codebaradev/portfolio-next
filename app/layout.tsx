@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Software Engineer — Web, DevOps & AI",
-  description: "Portfolio of a software engineer building for the web, shipping to the cloud, and working with AI.",
+  title: "Codebara — Web, DevOps & AI",
+  description: "Portfolio of Damar Kandi (Codebara), building for the web, shipping to the cloud, and working with AI.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
