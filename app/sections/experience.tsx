@@ -4,10 +4,11 @@ import { Briefcase } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Section, SectionHeading } from "@/components/site";
-import { experience, sectionHeadings } from "@/lib/content";
+import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Experience() {
+  const { experience, sectionHeadings } = useContent().t;
   // ponytail: single rAF-throttled listener drives the timeline fill
   const listRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);

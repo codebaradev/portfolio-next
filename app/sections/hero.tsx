@@ -7,17 +7,21 @@ import PixelBlast from "@/components/PixelBlast";
 import LogoLoop from "@/components/LogoLoop";
 import StarBorder from "@/components/StarBorder";
 import TextType from "@/components/TextType";
-import { hero, profile, stats, tickerItems } from "@/lib/content";
-
-const tickerLogos = tickerItems.map((t) => ({
-  node: (
-    <span className="font-mono text-xs tracking-widest text-muted-foreground">
-      {t} <span className="ml-6 text-primary">✦</span>
-    </span>
-  ),
-}));
+import { useContent } from "@/lib/i18n";
 
 export function Hero() {
+  const { hero, profile, stats, tickerItems } = useContent().t;
+  const tickerLogos = tickerItems.map((t) => ({
+    node: (
+      <img
+        src={`https://cdn.simpleicons.org/${t.slug}`}
+        alt={t.name}
+        title={t.name}
+        loading="lazy"
+        className="size-4 shrink-0"
+      />
+    ),
+  }));
   return (
     <section className="hero-beam relative -mx-6 overflow-hidden px-6 pt-24 pb-14 sm:pt-32">
       <div aria-hidden className="absolute inset-0">
@@ -36,7 +40,7 @@ export function Hero() {
       <Eyebrow>{hero.eyebrow}</Eyebrow>
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
         <div>
-      <h1 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <h1 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-5xl">
   {hero.titlePrefix}{" "}
   <TextType
     as="span"
@@ -55,7 +59,7 @@ export function Hero() {
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <a
           href="#projects"
-          className="rounded-full bg-[#B07D4F] text-white flex px-6 hover:bg-[#be9066]"
+          className="rounded-full bg-[#B07D4F] text-white inline-flex items-center justify-center h-11 px-6 hover:bg-[#be9066]"
         >
           <span className="inline-flex items-center gap-2 text-sm font-medium">
             {hero.primaryCta} <ArrowRight className="size-4" />
@@ -107,8 +111,8 @@ export function Hero() {
         <LogoLoop
           logos={tickerLogos}
           speed={40}
-          gap={24}
-          logoHeight={16}
+          gap={40}
+          logoHeight={24}
           fadeOut
           ariaLabel="Tech stack ticker"
         />

@@ -3,9 +3,10 @@
 import AnimatedContent from "@/components/AnimatedContent";
 import TiltedCard from "@/components/TiltedCard";
 import { Section, SectionHeading } from "@/components/site";
-import { about, highlights, profile } from "@/lib/content";
+import { useContent } from "@/lib/i18n";
 
 export function About() {
+  const { about, highlights, profile } = useContent().t;
   return (
     <Section id="about">
       <AnimatedContent distance={40} duration={0.7}>
@@ -43,6 +44,10 @@ export function About() {
           <div>
             <p className="max-w-xl text-base leading-7 text-muted-foreground">
               {about.body}
+            </p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
+              <span className="font-mono text-[11px] tracking-widest text-primary">{"// skills — "}</span>
+              {about.skills}
             </p>
             <ul className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
               {highlights.map((h) => (

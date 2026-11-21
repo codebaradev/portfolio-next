@@ -3,9 +3,10 @@
 import AnimatedContent from "@/components/AnimatedContent";
 import Masonry from "@/components/Masonry";
 import { Eyebrow, Section } from "@/components/site";
-import { galleryItems, sectionHeadings } from "@/lib/content";
+import { useContent } from "@/lib/i18n";
 
 export function Gallery() {
+  const { galleryItems, sectionHeadings } = useContent().t;
   return (
     <Section id="gallery">
       <AnimatedContent distance={40} duration={0.7}>

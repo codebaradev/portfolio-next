@@ -3,10 +3,11 @@
 import { ArrowUpRight } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Chip, Eyebrow, Section } from "@/components/site";
-import { projects, sectionHeadings } from "@/lib/content";
+import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
+  const { projects, sectionHeadings } = useContent().t;
   return (
     <Section id="projects">
       <AnimatedContent distance={40} duration={0.7}>

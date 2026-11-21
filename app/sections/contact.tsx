@@ -5,9 +5,10 @@ import AnimatedContent from "@/components/AnimatedContent";
 import ElectricBorder from "@/components/ElectricBorder";
 import StarBorder from "@/components/StarBorder";
 import { Eyebrow, Section } from "@/components/site";
-import { contact } from "@/lib/content";
+import { useContent } from "@/lib/i18n";
 
 export function Contact() {
+  const { contact } = useContent().t;
   return (
     <Section id="contact">
       <AnimatedContent distance={40} duration={0.7}>
