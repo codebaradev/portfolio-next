@@ -8,6 +8,7 @@ import LogoLoop from "@/components/LogoLoop";
 import StarBorder from "@/components/StarBorder";
 import TextType from "@/components/TextType";
 import { useContent } from "@/lib/i18n";
+import { resolveIcon } from "@/lib/icons";
 
 export function Hero() {
   const { hero, profile, stats, tickerItems } = useContent().t;
@@ -94,7 +95,7 @@ export function Hero() {
                 "top-[72%] left-[7%] -translate-x-1/2 -translate-y-1/2",
                 "top-[72%] left-[93%] -translate-x-1/2 -translate-y-1/2",
               ].map((pos, i) => {
-                const Icon = hero.orbitIcons[i % hero.orbitIcons.length];
+                const Icon = resolveIcon(hero.orbitIcons[i % hero.orbitIcons.length]);
                 return (
                   <span key={pos} className={`absolute ${pos}`}>
                     <span className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary motion-safe:animate-[spin_18s_linear_infinite] motion-safe:[animation-direction:reverse]">

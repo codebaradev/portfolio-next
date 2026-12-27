@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Chip, Eyebrow, Section } from "@/components/site";
 import { useContent } from "@/lib/i18n";
+import { resolveIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
@@ -25,10 +26,14 @@ export function Projects() {
         </div>
       </AnimatedContent>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {projects.map((p, i) => (
+        {projects.map((p, i) => {
+          const Icon = resolveIcon(p.icon);
+          return (
           <AnimatedContent key={p.index} distance={40} duration={0.7} delay={(i % 2) * 0.1}>
             <a
-              href="#contact"
+              href={p.href}
+              target={p.href.startsWith("http") ? "_blank" : undefined}
+              rel={p.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className={cn(
                 "group block overflow-hidden rounded-2xl border border-border bg-card",
                 cardHover
@@ -42,7 +47,7 @@ export function Projects() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="hero-beam absolute inset-0 opacity-40" />
-                <p.icon className="absolute bottom-4 left-4 size-6 text-white/90" />
+                <Icon className="absolute bottom-4 left-4 size-6 text-white/90" />
                 <span className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/30 px-2.5 py-0.5 font-mono text-[11px] tracking-widest text-white">
                   {p.index}
                 </span>
@@ -61,7 +66,8 @@ export function Projects() {
               </div>
             </a>
           </AnimatedContent>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );
