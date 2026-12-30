@@ -6,7 +6,6 @@ import CountUp from "@/components/CountUp";
 import PixelBlast from "@/components/PixelBlast";
 import LogoLoop from "@/components/LogoLoop";
 import StarBorder from "@/components/StarBorder";
-import TextType from "@/components/TextType";
 import { useContent } from "@/lib/i18n";
 import { resolveIcon } from "@/lib/icons";
 
@@ -41,19 +40,10 @@ export function Hero() {
       <Eyebrow>{hero.eyebrow}</Eyebrow>
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
         <div>
-      <h1 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-balance sm:text-5xl">
-  {hero.titlePrefix}{" "}
-  <TextType
-    as="span"
-    className="text-primary"
-    text={hero.words}
-    typingSpeed={55}
-    deletingSpeed={28}
-    pauseDuration={1800}
-    cursorCharacter="_"
-    cursorClassName="text-primary"
-  />
-</h1>
+      <h1 className="mt-4 max-w-3xl text-xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
+        {hero.titlePrefix}{" "}
+        <span className="text-primary">{hero.words.join(" ")}</span>
+      </h1>
       <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">
         {hero.intro}
       </p>

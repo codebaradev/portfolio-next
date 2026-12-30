@@ -5,6 +5,7 @@ import { Experience } from "./sections/experience";
 import { Gallery } from "./sections/gallery";
 import { Hero } from "./sections/hero";
 import { Projects } from "./sections/projects";
+import { Services } from "./sections/services";
 import { SiteFooter, SiteNav, WhatsAppFab } from "./sections/site-chrome";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <About />
         <Projects />
         <Experience />
+        <Services />
         <Gallery />
         <Contact />
       </main>

@@ -1,7 +1,6 @@
 "use client";
 
 import AnimatedContent from "@/components/AnimatedContent";
-import TiltedCard from "@/components/TiltedCard";
 import { Section, SectionHeading } from "@/components/site";
 import { useContent } from "@/lib/i18n";
 
@@ -14,31 +13,23 @@ export function About() {
       </AnimatedContent>
       <div className="mt-8 grid gap-6 sm:grid-cols-[320px_1fr]">
         <AnimatedContent distance={40} duration={0.7}>
-          {/* <div className="rounded-2xl border border-border bg-card p-3 text-center"> */}
-            <TiltedCard
-              imageSrc={profile.image}
-              altText={profile.alt}
-              containerHeight="320px"
-              containerWidth="100%"
-              imageHeight="280px"
-              imageWidth="100%"
-              showMobileWarning={false}
-              showTooltip={false}
-              displayOverlayContent
-              overlayContent={
-                <div className="flex h-[280px] w-[340px] md:w-[320px] flex-col justify-end rounded-[15px] bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 text-left">
-                  <p className="font-semibold text-white">{profile.name}</p>
-                  <p className="mt-1 font-mono text-[11px] tracking-widest text-white/80">
-                    {profile.tagline}
-                  </p>
-                  <p className="mt-2 flex items-center gap-2 font-mono text-[11px] tracking-widest text-white/80">
-                    <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#B07D4F]" />
-                    {profile.status}
-                  </p>
-                </div>
-              }
+          <div className="relative h-80 overflow-hidden rounded-2xl border border-border bg-card">
+            <img
+              src={profile.image}
+              alt={profile.alt}
+              className="h-full w-full object-cover"
             />
-          {/* </div> */}
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 text-left">
+              <p className="font-semibold text-white">{profile.name}</p>
+              <p className="mt-1 font-mono text-[11px] tracking-widest text-white/80">
+                {profile.tagline}
+              </p>
+              <p className="mt-2 flex items-center gap-2 font-mono text-[11px] tracking-widest text-white/80">
+                <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_2px_#B07D4F]" />
+                {profile.status}
+              </p>
+            </div>
+          </div>
         </AnimatedContent>
         <AnimatedContent distance={40} duration={0.7} delay={0.1}>
           <div>

@@ -28,8 +28,16 @@ export function Projects() {
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {projects.map((p, i) => {
           const Icon = resolveIcon(p.icon);
+          const isLastOdd =
+            projects.length % 2 === 1 && i === projects.length - 1;
           return (
-          <AnimatedContent key={p.index} distance={40} duration={0.7} delay={(i % 2) * 0.1}>
+          <AnimatedContent
+            key={p.index}
+            distance={40}
+            duration={0.7}
+            delay={(i % 2) * 0.1}
+            className={cn(isLastOdd && "sm:col-span-2")}
+          >
             <a
               href={p.href}
               target={p.href.startsWith("http") ? "_blank" : undefined}

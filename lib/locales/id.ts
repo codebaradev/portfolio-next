@@ -11,28 +11,28 @@ export const id: SiteContent = {
     status: "tersedia sekarang",
   },
   hero: {
-    eyebrow: "// halo dunia — saya seorang software engineer",
+    eyebrow: "// hai teman-teman — saya seorang software engineer",
     titlePrefix: "Saya membangun",
-    words: ["aplikasi web,", "layanan kampus,", "infrastruktur server."],
+    words: ["aplikasi web,", "layanan publik,", "infrastruktur server."],
     intro:
-      "Full-stack web developer dan asisten laboratorium di Institut Teknologi Bacharuddin Jusuf Habibie, Parepare. Saya mengerjakan aplikasi dari database sampai deployment — Next.js, Laravel, Go, Python — sekaligus mengelola server Linux dan infrastruktur layanan kampus.",
+      "Full-stack web developer. Saya mengerjakan aplikasi dari database sampai deployment — Next.js, Laravel, Go, Python — sekaligus mengelola server Linux dan infrastruktur layanan di lingkungan production.",
     primaryCta: "Lihat proyek",
     secondaryCta: "Hubungi saya",
     status: "terbuka untuk kerja",
-    location: "Parepare, Sulawesi Selatan",
+    location: "Indonesia",
     orbitIcons: ["Code2", "Server", "Container"],
   },
   about: {
     eyebrow: "// tentang",
     title: "Dari database sampai server, dikerjakan tuntas.",
-    body: "Saya Damar Kandi, full-stack web developer asal Parepare. Saya terbiasa membangun aplikasi web untuk kebutuhan nyata — mulai dari layanan publik kecamatan dan situs resmi kampus hingga manajemen bank sampah — serta menangani deployment dan infrastruktur server Linux di lingkungan production. Saya lulusan SMAN 1 Parepare jurusan MIPA dengan nilai rata-rata ijazah 92,93/100.",
+    body: "Saya Damar Kandi, full-stack web developer. Saya membangun aplikasi web dari database sampai deployment, termasuk infrastruktur server Linux di lingkungan production.",
     skills:
-      "Next.js, Laravel, Go, Python, PHP, PostgreSQL, MySQL, Firebase, Supabase, Git, Docker, Nginx, Traefik, dan administrasi server Linux. Bahasa: Indonesia (penutur asli), Inggris (tingkat menengah).",
+      "Next.js, Laravel, Go, Python, PHP, PostgreSQL, MySQL, Firebase, Supabase, Docker, Nginx, Traefik, dan administrasi server Linux.",
   },
   contact: {
     eyebrow: "// kontak",
     title: "Punya proyek web atau butuh bantuan infrastruktur?",
-    body: "Kirim email atau WhatsApp — saya siap berdiskusi soal pengembangan web, deployment, maupun pengelolaan server. Berdomisili di Jl. Balaikota No.1, Bumi Harapan, Kec. Bacukiki Bar., Kota Parepare, Sulawesi Selatan 91122.",
+    body: "Kirim email atau WhatsApp — saya siap berdiskusi soal pengembangan web, deployment, maupun pengelolaan server.",
     email: "damarkandi12@gmail.com",
     githubUrl: "https://github.com",
     linkedinUrl: "https://linkedin.com",
@@ -47,7 +47,7 @@ export const id: SiteContent = {
   },
   sectionHeadings: {
     projects: { eyebrow: "// proyek", title: "Proyek yang saya bangun.", cta: "minta detail lengkap" },
-    experience: { eyebrow: "// pengalaman", title: "Pengalaman & pendidikan." },
+    experience: { eyebrow: "// pengalaman", title: "Pengalaman." },
     gallery: {
       eyebrow: "// galeri",
       title: "Momen, mockup & mesin.",
@@ -62,24 +62,24 @@ export const id: SiteContent = {
   services: [
     {
       icon: "Code2",
-      title: "Pengembangan web full-stack",
+      title: "Full-Stack Development",
       description: "Aplikasi web dengan Next.js, Laravel, Go, atau Python — dari desain database sampai antarmuka yang rapi.",
     },
     {
       icon: "Server",
-      title: "DevOps & deployment",
+      title: "Deployment",
       description: "Docker, Nginx, Traefik, dan CI/CD supaya aplikasi terkirim andal dan tetap stabil di production.",
     },
     {
       icon: "Database",
-      title: "Server Linux & infrastruktur",
-      description: "Setup, monitoring, dan pemeliharaan server untuk layanan kampus dan bisnis.",
+      title: "System Administration",
+      description: "Setup, monitoring, keamanan, dan pemeliharaan server Linux untuk layanan bisnis dan organisasi.",
     },
   ],
   stats: [
     { value: 3, suffix: "", label: "proyek web dikerjakan" },
-    { value: 2, suffix: "", label: "peran kerja kampus" },
-    { value: 92.93, suffix: "/100", label: "rata-rata ijazah MIPA" },
+    { value: 3, suffix: "", label: "pengalaman kerja" },
+    { value: 3, suffix: "", label: "bidang layanan" },
   ],
   tickerItems: [
     { name: "Next.js", slug: "nextdotjs" },
@@ -129,32 +129,33 @@ export const id: SiteContent = {
   ],
   experience: [
     {
+      period: "Mar 2025 — Sekarang",
+      role: "Freelance Full-Stack Web Developer",
+      company: "Freelance",
+      points: [
+        "Membangun aplikasi web untuk kebutuhan nyata klien, dari perancangan database hingga deployment.",
+        "Mengembangkan Aplikasi LACAK untuk Pemerintah Kecamatan Bacukiki dan aplikasi bank sampah PESer.",
+        "Menangani deployment, konfigurasi server Linux, dan pemeliharaan aplikasi di lingkungan production.",
+      ],
+    },
+    {
       period: "Sep 2026 — Des 2026",
       role: "Asisten Laboratorium",
-      company: "Institut Teknologi Bacharuddin Jusuf Habibie",
+      company: "Laboratorium Komputer",
       points: [
-        "Membimbing sesi praktikum untuk tiga mata kuliah lintas program studi: Pemrograman Berorientasi Objek (PBO) dan Big Data di Ilmu Komputer, serta Pemrograman Terintegrasi di Robotika dan Kecerdasan Buatan.",
-        "Mendampingi mahasiswa dalam implementasi kode dan troubleshooting teknis selama sesi laboratorium.",
-        "Mengevaluasi capaian praktikum mahasiswa.",
+        "Membimbing sesi praktikum untuk tiga topik lintas bidang: Pemrograman Berorientasi Objek (PBO), Big Data, serta Pemrograman Terintegrasi.",
+        "Mendampingi peserta dalam implementasi kode dan troubleshooting teknis selama sesi laboratorium.",
+        "Mengevaluasi capaian praktikum peserta.",
       ],
     },
     {
       period: "Sep 2026 — Des 2026",
       role: "Software Engineer & DevOps Intern",
-      company: "Institut Teknologi Bacharuddin Jusuf Habibie (UPT TIK)",
+      company: "Unit Teknologi Informasi",
       points: [
-        "Mengembangkan perangkat lunak aplikasi untuk mendukung kebutuhan operasional dan layanan di lingkungan kampus.",
-        "Mengelola dan mengkonfigurasi infrastruktur server untuk mendukung ketersediaan layanan aplikasi kampus.",
+        "Mengembangkan perangkat lunak aplikasi untuk mendukung kebutuhan operasional dan layanan internal.",
+        "Mengelola dan mengkonfigurasi infrastruktur server untuk mendukung ketersediaan layanan aplikasi.",
         "Menangani proses deployment serta memelihara stabilitas sistem di lingkungan production.",
-      ],
-    },
-    {
-      period: "10 Mei 2023",
-      role: "Pendidikan — MIPA",
-      company: "SMAN 1 Parepare",
-      points: [
-        "Jurusan Matematika dan Ilmu Pengetahuan Alam (MIPA).",
-        "Nilai rata-rata ijazah 92,93/100.",
       ],
     },
   ],
@@ -170,7 +171,6 @@ export const id: SiteContent = {
     "Full-stack web: Next.js, Laravel, Go, Python",
     "Infrastruktur: Docker, Nginx, Traefik, server Linux",
     "Database: PostgreSQL, MySQL, Firebase, Supabase",
-    "Pendidikan: SMAN 1 Parepare, MIPA — 92,93/100",
   ],
-  navLinks: ["about", "projects", "experience", "gallery"],
+  navLinks: ["about", "projects", "experience", "services", "gallery"],
 };

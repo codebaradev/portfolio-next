@@ -10,26 +10,26 @@ export const en = {
   hero: {
     eyebrow: "// hello world — i'm a software engineer",
     titlePrefix: "I build",
-    words: ["web apps,", "campus services,", "server infrastructure."],
+    words: ["web apps,", "public services,", "server infrastructure."],
     intro:
-      "Full-stack web developer and laboratory assistant at Institut Teknologi Bacharuddin Jusuf Habibie in Parepare. I work on applications from database to deployment — Next.js, Laravel, Go, Python — while managing Linux servers and campus service infrastructure.",
+      "Full-stack web developer. I work on applications from database to deployment — Next.js, Laravel, Go, Python — while managing Linux servers and service infrastructure in production.",
     primaryCta: "View projects",
     secondaryCta: "Get in touch",
     status: "open to work",
-    location: "Parepare, South Sulawesi",
+    location: "Indonesia",
     orbitIcons: ["Code2", "Server", "Container"],
   },
   about: {
     eyebrow: "// about",
     title: "From database to server, seen through.",
-    body: "I'm Damar Kandi, a full-stack web developer from Parepare. I build web applications for real needs — from public district services and the official university site to a digital waste bank — and handle deployment and Linux server infrastructure in production. I graduated from SMAN 1 Parepare in the science (MIPA) track with a 92.93/100 diploma average.",
+    body: "I'm Damar Kandi, a full-stack web developer. I build web applications from database to deployment, including Linux server infrastructure in production.",
     skills:
-      "Next.js, Laravel, Go, Python, PHP, PostgreSQL, MySQL, Firebase, Supabase, Git, Docker, Nginx, Traefik, and Linux server administration. Languages: Indonesian (native), English (intermediate).",
+      "Next.js, Laravel, Go, Python, PHP, PostgreSQL, MySQL, Firebase, Supabase, Docker, Nginx, Traefik, and Linux server administration.",
   },
   contact: {
     eyebrow: "// contact",
     title: "Have a web project or need help with infrastructure?",
-    body: "Send an email or WhatsApp — I'm happy to talk about web development, deployment, or server management. Based at Jl. Balaikota No.1, Bumi Harapan, Kec. Bacukiki Bar., Kota Parepare, South Sulawesi 91122.",
+    body: "Send an email or WhatsApp — I'm happy to talk about web development, deployment, or server management.",
     email: "damarkandi12@gmail.com",
     githubUrl: "https://github.com",
     linkedinUrl: "https://linkedin.com",
@@ -44,7 +44,7 @@ export const en = {
   },
   sectionHeadings: {
     projects: { eyebrow: "// projects", title: "Projects I've built.", cta: "request full details" },
-    experience: { eyebrow: "// experience", title: "Experience & education." },
+    experience: { eyebrow: "// experience", title: "Experience." },
     gallery: {
       eyebrow: "// gallery",
       title: "Moments, mockups & machines.",
@@ -59,24 +59,24 @@ export const en = {
   services: [
     {
       icon: "Code2",
-      title: "Full-stack web development",
+      title: "Full-Stack Development",
       description: "Web apps built with Next.js, Laravel, Go, or Python — from database design to a polished interface.",
     },
     {
       icon: "Server",
-      title: "DevOps & deployment",
+      title: "Deployment",
       description: "Docker, Nginx, Traefik, and CI/CD so your app ships reliably and stays up in production.",
     },
     {
       icon: "Database",
-      title: "Linux server & infrastructure",
-      description: "Server setup, monitoring, and maintenance for campus and business services.",
+      title: "System Administration",
+      description: "Linux server setup, monitoring, security, and maintenance for business and organization services.",
     },
   ],
   stats: [
     { value: 3, suffix: "", label: "web projects built" },
-    { value: 2, suffix: "", label: "campus work roles" },
-    { value: 92.93, suffix: "/100", label: "MIPA diploma average" },
+    { value: 3, suffix: "", label: "work experience" },
+    { value: 3, suffix: "", label: "service areas" },
   ],
   tickerItems: [
     { name: "Next.js", slug: "nextdotjs" },
@@ -126,32 +126,33 @@ export const en = {
   ],
   experience: [
     {
+      period: "Mar 2025 — Present",
+      role: "Freelance Full-Stack Web Developer",
+      company: "Freelance",
+      points: [
+        "Built web applications for real client needs, from database design to deployment.",
+        "Developed the LACAK App for the Bacukiki District Government and the PESer waste bank app.",
+        "Handled deployment, Linux server configuration, and application maintenance in production.",
+      ],
+    },
+    {
       period: "Sep 2026 — Dec 2026",
       role: "Laboratory Assistant",
-      company: "Institut Teknologi Bacharuddin Jusuf Habibie",
+      company: "Computer Laboratory",
       points: [
-        "Led practicum sessions for three cross-program courses: Object-Oriented Programming (PBO) and Big Data in Computer Science, plus Integrated Programming in Robotics and Artificial Intelligence.",
-        "Assisted students with code implementation and technical troubleshooting during lab sessions.",
-        "Evaluated student practicum progress.",
+        "Led practicum sessions for three cross-disciplinary topics: Object-Oriented Programming (PBO), Big Data, and Integrated Programming.",
+        "Assisted participants with code implementation and technical troubleshooting during lab sessions.",
+        "Evaluated participant practicum progress.",
       ],
     },
     {
       period: "Sep 2026 — Dec 2026",
       role: "Software Engineer & DevOps Intern",
-      company: "Institut Teknologi Bacharuddin Jusuf Habibie (UPT TIK)",
+      company: "Information Technology Unit",
       points: [
-        "Developed application software to support operational needs and services across campus.",
-        "Managed and configured server infrastructure to keep campus application services available.",
+        "Developed application software to support operational needs and internal services.",
+        "Managed and configured server infrastructure to keep application services available.",
         "Handled deployment and maintained system stability in production.",
-      ],
-    },
-    {
-      period: "May 10, 2023",
-      role: "Education — MIPA",
-      company: "SMAN 1 Parepare",
-      points: [
-        "Science track (Matematika dan Ilmu Pengetahuan Alam).",
-        "Diploma average score 92.93/100.",
       ],
     },
   ],
@@ -167,9 +168,8 @@ export const en = {
     "Full-stack web: Next.js, Laravel, Go, Python",
     "Infrastructure: Docker, Nginx, Traefik, Linux servers",
     "Databases: PostgreSQL, MySQL, Firebase, Supabase",
-    "Education: SMAN 1 Parepare, MIPA — 92.93/100",
   ],
-  navLinks: ["about", "projects", "experience", "gallery"],
+  navLinks: ["about", "projects", "experience", "services", "gallery"],
 };
 
 export type SiteContent = typeof en;

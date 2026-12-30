@@ -6,7 +6,7 @@ import { useContent, type Lang } from "@/lib/i18n";
 
 export function SiteNav() {
   const { lang, setLang, t: { navLinks, profile, site } } = useContent();
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
