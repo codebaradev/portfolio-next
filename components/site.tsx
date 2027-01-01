@@ -16,20 +16,25 @@ export function Section({
   id,
   children,
   className,
+  background,
 }: {
   id: string;
   children: React.ReactNode;
   className?: string;
+  background?: React.ReactNode;
 }) {
   return (
     <section
       id={id}
       className={cn(
-        "scroll-mt-20 border-t border-border py-16 sm:py-20",
+        "relative overflow-hidden scroll-mt-20 py-16 sm:py-20",
         className
       )}
     >
-      {children}
+      {background}
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-6">
+        {children}
+      </div>
     </section>
   );
 }

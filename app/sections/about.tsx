@@ -13,13 +13,20 @@ export function About() {
       </AnimatedContent>
       <div className="mt-8 grid gap-6 sm:grid-cols-[320px_1fr]">
         <AnimatedContent distance={40} duration={0.7}>
-          <div className="relative h-80 overflow-hidden rounded-2xl border border-border bg-card">
-            <img
-              src={profile.image}
-              alt={profile.alt}
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 text-left">
+          <div className="relative h-80 overflow-hidden rounded-2xl border border-border bg-card [perspective:1400px]">
+            <div className="about-flip relative h-full w-full [transform-style:preserve-3d]">
+              <img
+                src={profile.image}
+                alt={profile.alt}
+                className="absolute inset-0 h-full w-full object-cover [backface-visibility:hidden]"
+              />
+              <img
+                src="/assets/damar.jpeg"
+                alt={profile.name}
+                className="absolute inset-0 h-full w-full object-cover [transform:rotateY(180deg)] [backface-visibility:hidden]"
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/20 to-transparent p-4 text-left">
               <p className="font-semibold text-white">{profile.name}</p>
               <p className="mt-1 font-mono text-[11px] tracking-widest text-white/80">
                 {profile.tagline}
@@ -35,10 +42,6 @@ export function About() {
           <div>
             <p className="max-w-xl text-base leading-7 text-muted-foreground">
               {about.body}
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-              <span className="font-mono text-[11px] tracking-widest text-primary">{"// skills — "}</span>
-              {about.skills}
             </p>
             <ul className="mt-6 grid gap-2 text-sm sm:grid-cols-2">
               {highlights.map((h) => (

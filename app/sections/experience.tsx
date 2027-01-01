@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import AnimatedContent from "@/components/AnimatedContent";
 import { cardHover, Section, SectionHeading } from "@/components/site";
@@ -79,6 +79,11 @@ export function Experience() {
                       · {e.company}
                     </span>
                   </h3>
+                  {e.location ? (
+                    <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] tracking-widest text-muted-foreground">
+                      <MapPin className="size-3.5" /> {e.location}
+                    </p>
+                  ) : null}
                   <ul className="mt-3 flex flex-col gap-1.5 text-sm leading-6 text-muted-foreground">
                     {e.points.map((pt) => (
                       <li key={pt} className="flex gap-2">

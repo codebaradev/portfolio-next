@@ -1,14 +1,24 @@
 "use client";
 
-import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useContent, type Lang } from "@/lib/i18n";
+import { useCopy } from "@/lib/use-copy";
+import { cn } from "@/lib/utils";
 
 export function SiteNav() {
   const { lang, setLang, t: { navLinks, profile, site } } = useContent();
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync theme from pre-hydration script
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
   const toggleTheme = () => {
@@ -22,8 +32,11 @@ export function SiteNav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <nav className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-6">
-        <a href="#top" className="flex items-center gap-2 font-mono text-xs tracking-widest text-primary">
+      <nav className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-2 px-4 sm:px-6">
+        <a
+          href="#top"
+          className="flex shrink-0 items-center gap-2 font-mono text-xs tracking-widest text-primary"
+        >
           <img
             src={profile.image}
             alt={profile.alt}
@@ -40,29 +53,42 @@ export function SiteNav() {
             </a>
           ))}
         </div>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <Select
+            items={{ id: "ID", en: "EN" }}
+            value={lang}
+            onValueChange={(value) => setLang(value as Lang)}
+          >
+            <SelectTrigger
+              size="sm"
               aria-label={lang === "id" ? "Pilih bahasa" : "Select language"}
-              className="h-8 cursor-pointer appearance-none rounded-full border border-border bg-transparent pl-2.5 pr-7 font-mono text-[11px] tracking-widest text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="h-8 w-auto cursor-pointer gap-1 rounded-full border-border bg-transparent py-0 pr-2 pl-2.5 font-mono text-[11px] tracking-widest text-muted-foreground shadow-none transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus-visible:ring-0 data-[size=sm]:h-8 [&_svg]:size-3"
             >
-              <option value="id" className="bg-background text-foreground">ID</option>
-              <option value="en" className="bg-background text-foreground">EN</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
-          </div>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent
+              align="end"
+              className="min-w-24 rounded-xl font-mono text-xs tracking-widest"
+            >
+              <SelectItem value="id" className="cursor-pointer rounded-lg py-1.5 pl-2.5">
+                ID
+              </SelectItem>
+              <SelectItem value="en" className="cursor-pointer rounded-lg py-1.5 pl-2.5">
+                EN
+              </SelectItem>
+            </SelectContent>
+          </Select>
           <button
             type="button"
-            onClick={toggleTheme}            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={toggleTheme}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             className="inline-flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
           >
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
           <a
             href="#contact"
-            className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
+            className="hidden rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80 sm:inline-flex"
           >
             {site.hireCta}
           </a>
@@ -71,6 +97,7 @@ export function SiteNav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-nav"
             className="inline-flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -78,17 +105,30 @@ export function SiteNav() {
         </div>
       </nav>
       {open && (
-        <nav className="border-t border-border bg-background/95 px-6 py-3 backdrop-blur-md lg:hidden">
-          {navLinks.map((l) => (
-            <a
-              key={l}
-              href={`#${l}`}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-2 py-2.5 font-mono text-xs tracking-widest text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {l}
-            </a>
-          ))}
+        <nav
+          id="mobile-nav"
+          className="border-t border-border bg-background/95 px-4 pb-4 pt-2 backdrop-blur-md sm:px-6 lg:hidden"
+        >
+          <ul className="flex flex-col">
+            {navLinks.map((l) => (
+              <li key={l}>
+                <a
+                  href={`#${l}`}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-3 py-2.5 font-mono text-xs tracking-widest text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                >
+                  {l}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="mt-2 inline-flex h-10 w-full items-center justify-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80 sm:hidden"
+          >
+            {site.hireCta}
+          </a>
         </nav>
       )}
     </header>
@@ -113,12 +153,114 @@ export function WhatsAppFab() {
 }
 
 export function SiteFooter() {
-  const { site } = useContent().t;
+  const { site, profile, navLinks, contact } = useContent().t;
+  const { copied, copy } = useCopy();
+  const contactLinks = [
+    { label: "email", href: `mailto:${contact.email}` },
+    { label: "github", href: contact.githubUrl },
+    { label: "linkedin", href: contact.linkedinUrl },
+    { label: "whatsapp", href: `https://wa.me/${contact.whatsapp}` },
+  ];
+
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-2 px-6 py-6 font-mono text-xs tracking-widest text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>{site.footerLeft}</span>
-        <span>{site.footerRight}</span>
+    <footer className="relative overflow-hidden border-t border-footer-foreground/10 bg-footer text-footer-foreground">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-primary/15 to-transparent"
+      />
+      <div className="relative mx-auto w-full max-w-4xl px-6 py-10 sm:py-12">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-sm">
+            <a
+              href="#top"
+              className="inline-flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <img
+                src={profile.image}
+                alt={profile.alt}
+                width={40}
+                height={40}
+                className="size-10 rounded-full border border-footer-foreground/15 object-cover"
+              />
+              <span className="flex flex-col">
+                <span className="text-base font-semibold tracking-tight">
+                  {site.brand}
+                </span>
+                <span className="font-mono text-[11px] tracking-widest text-footer-muted">
+                  {profile.name}
+                </span>
+              </span>
+            </a>
+            <p className="mt-4 font-mono text-xs tracking-widest text-footer-muted">
+              {profile.tagline}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:flex sm:gap-12">
+            <nav aria-label={site.footerNav}>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-footer-muted">
+                {site.footerNav}
+              </p>
+              <ul className="mt-3 space-y-2 font-mono text-xs tracking-widest">
+                {[...navLinks, "contact"].map((link) => (
+                  <li key={link}>
+                    <a
+                      href={`#${link}`}
+                      className="capitalize text-footer-foreground/80 transition-colors hover:text-footer-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label={site.footerConnect}>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-footer-muted">
+                {site.footerConnect}
+              </p>
+              <ul className="mt-3 space-y-2 font-mono text-xs tracking-widest">
+                {contactLinks.map((item) =>
+                  item.label === "email" ? (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        onClick={() => copy(contact.email)}
+                        className={cn(
+                          "cursor-pointer text-left transition-colors hover:text-footer-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                          copied ? "text-primary" : "text-footer-foreground/80"
+                        )}
+                      >
+                        <span
+                          key={copied ? "copied" : "email"}
+                          aria-live="polite"
+                          className="inline-block animate-in fade-in slide-in-from-bottom-1 duration-200"
+                        >
+                          {copied ? contact.emailCopied : item.label}
+                        </span>
+                      </button>
+                    </li>
+                  ) : (
+                    <li key={item.label}>
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="text-footer-foreground/80 transition-colors hover:text-footer-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  )
+                )}
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-footer-foreground/10 pt-6 font-mono text-[11px] tracking-widest text-footer-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>{site.footerLeft.replace("{year}", String(new Date().getFullYear()))}</span>
+          {/* <span>{site.footerRight}</span> */}
+        </div>
       </div>
     </footer>
   );

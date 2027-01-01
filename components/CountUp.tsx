@@ -1,5 +1,5 @@
-import { useInView, useMotionValue, useSpring } from 'motion/react';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useRef } from 'react';
+import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
 interface CountUpProps {
   to: number;
@@ -27,17 +27,6 @@ export default function CountUp({
   onEnd
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(direction === 'down' ? to : from);
-
-  const damping = 20 + 40 * (1 / duration);
-  const stiffness = 100 * (1 / duration);
-
-  const springValue = useSpring(motionValue, {
-    damping,
-    stiffness
-  });
-
-  const isInView = useInView(ref, { once: true, margin: '0px' });
 
   const getDecimalPlaces = (num: number): number => {
     const str = num.toString();
@@ -69,47 +58,61 @@ export default function CountUp({
     [maxDecimals, separator]
   );
 
-  useEffect(() => {
-    if (ref.current) {
-      ref.current.textContent = formatValue(direction === 'down' ? to : from);
-    }
-  }, [from, to, direction, formatValue]);
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
 
-  useEffect(() => {
-    if (isInView && startWhen) {
-      if (typeof onStart === 'function') {
-        onStart();
-      }
+      const startValue = direction === 'down' ? to : from;
+      const endValue = direction === 'down' ? from : to;
+      el.textContent = formatValue(startValue);
 
-      const timeoutId = setTimeout(() => {
-        motionValue.set(direction === 'down' ? from : to);
-      }, delay * 1000);
+      if (!startWhen) return;
 
-      const durationTimeoutId = setTimeout(
-        () => {
-          if (typeof onEnd === 'function') {
-            onEnd();
-          }
-        },
-        delay * 1000 + duration * 1000
-      );
+      const counter = { value: startValue };
+      const tl = gsap.timeline({
+        paused: true,
+        delay,
+        onStart: () => onStart?.(),
+        onComplete: () => onEnd?.()
+      });
+
+      tl.to(counter, {
+        value: endValue,
+        duration,
+        ease: 'power2.out',
+        onUpdate: () => {
+          el.textContent = formatValue(counter.value);
+        }
+      });
+
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        el.textContent = formatValue(endValue);
+        onStart?.();
+        onEnd?.();
+      });
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const st = ScrollTrigger.create({
+          trigger: el,
+          start: 'top 92%',
+          once: true,
+          onEnter: () => tl.play()
+        });
+        return () => st.kill();
+      });
 
       return () => {
-        clearTimeout(timeoutId);
-        clearTimeout(durationTimeoutId);
+        tl.kill();
+        mm.revert();
       };
+    },
+    {
+      scope: ref,
+      dependencies: [to, from, direction, delay, duration, startWhen, formatValue, onStart, onEnd],
+      revertOnUpdate: true
     }
-  }, [isInView, startWhen, motionValue, direction, from, to, delay, onStart, onEnd, duration]);
-
-  useEffect(() => {
-    const unsubscribe = springValue.on('change', (latest: number) => {
-      if (ref.current) {
-        ref.current.textContent = formatValue(latest);
-      }
-    });
-
-    return () => unsubscribe();
-  }, [springValue, formatValue]);
+  );
 
   return <span className={className} ref={ref} />;
 }
