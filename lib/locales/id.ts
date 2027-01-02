@@ -3,7 +3,7 @@ import type { SiteContent } from "./en";
 // ponytail: default language — same shape as en, tech names/slugs stay untouched
 export const id: SiteContent = {
   profile: {
-    image: "/assets/logo.jpeg",
+    image: "/assets/logo.webp",
     alt: "Logo Codebara",
     name: "Damar Kandi",
     tagline: "fullstack · devops · system administration",
@@ -91,7 +91,7 @@ export const id: SiteContent = {
       title: "Aplikasi LACAK — Pemerintah Kecamatan Bacukiki",
       body: "Sistem pendataan dan pengecekan Keluarga Penerima Manfaat (KPM) bantuan sosial untuk mempercepat verifikasi data di tingkat kecamatan dan kelurahan. Fullstack Web Developer, Mar 2025 — Des 2026.",
       tags: ["Fullstack", "Bansos", "Layanan Publik"],
-      thumb: "/assets/projects/lacak.png",
+      thumb: "/assets/projects/lacak.webp",
       href: "https://bansos.bacukikikeren.id",
       icon: "Rocket",
     },
@@ -100,7 +100,7 @@ export const id: SiteContent = {
       title: "Situs Resmi Institut Teknologi Bacharuddin Jusuf Habibie",
       body: "Pengembangan dan pemeliharaan situs resmi kampus ith.ac.id sebagai media informasi dan CMS kampus. Fullstack Web Developer, Mei 2026 — Jul 2026.",
       tags: ["Fullstack", "Situs Institusi", "ith.ac.id"],
-      thumb: "/assets/projects/ith-cms.png",
+      thumb: "/assets/projects/ith-cms.webp",
       href: "https://ith.ac.id",
       icon: "Globe",
     },
@@ -109,7 +109,7 @@ export const id: SiteContent = {
       title: "Aplikasi PESer — Bank Sampah Kecamatan Bacukiki Barat",
       body: "Aplikasi manajemen bank sampah digital (Pare Eco Service / PESer) untuk mencatat transaksi setoran sampah dan saldo nasabah. Fullstack Web Developer, Jul 2026 — Sep 2026.",
       tags: ["Next.js", "Prisma", "PostgreSQL"],
-      thumb: "/assets/projects/peser.png",
+      thumb: "/assets/projects/peser.webp",
       href: "https://pe-ser.vercel.app",
       icon: "Layers",
     },

@@ -1,7 +1,7 @@
 // ponytail: English version — mirrored by id.ts, tech names/slugs stay untouched
 export const en = {
   profile: {
-    image: "/assets/logo.jpeg",
+    image: "/assets/logo.webp",
     alt: "Codebara Logo",
     name: "Damar Kandi",
     tagline: "fullstack · devops · system administration",
@@ -89,7 +89,7 @@ export const en = {
       title: "LACAK Application — Bacukiki District Government",
       body: "Social assistance Beneficiary Family (KPM) registration and verification system designed to streamline data validation at the district and sub-district levels. Fullstack Web Developer, Mar 2025 — Dec 2026.",
       tags: ["Fullstack", "Social Assistance", "Public Service"],
-      thumb: "/assets/projects/lacak.png",
+      thumb: "/assets/projects/lacak.webp",
       href: "https://bansos.bacukikikeren.id",
       icon: "Rocket",
     },
@@ -98,7 +98,7 @@ export const en = {
       title: "Official Website of Institut Teknologi Bacharuddin Jusuf Habibie",
       body: "Development and maintenance of the official university website ith.ac.id as an information portal and campus CMS. Fullstack Web Developer, May 2026 — Jul 2026.",
       tags: ["Fullstack", "Institutional Site", "ith.ac.id"],
-      thumb: "/assets/projects/ith-cms.png",
+      thumb: "/assets/projects/ith-cms.webp",
       href: "https://ith.ac.id",
       icon: "Globe",
     },
@@ -107,7 +107,7 @@ export const en = {
       title: "PESer Application — West Bacukiki District Waste Bank",
       body: "Digital waste bank management application (Pare Eco Service / PESer) for recording waste deposit transactions and member balances. Fullstack Web Developer, Jul 2026 — Sep 2026.",
       tags: ["Next.js", "Prisma", "PostgreSQL"],
-      thumb: "/assets/projects/peser.png",
+      thumb: "/assets/projects/peser.webp",
       href: "https://pe-ser.vercel.app",
       icon: "Layers",
     },

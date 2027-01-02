@@ -31,7 +31,7 @@ export function SiteNav() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 sm:bg-background/80 sm:backdrop-blur-md">
       <nav className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between gap-2 px-4 sm:px-6">
         <a
           href="#top"
@@ -107,7 +107,7 @@ export function SiteNav() {
       {open && (
         <nav
           id="mobile-nav"
-          className="border-t border-border bg-background/95 px-4 pb-4 pt-2 backdrop-blur-md sm:px-6 lg:hidden"
+          className="border-t border-border bg-background/95 px-4 pb-4 pt-2 sm:px-6 lg:hidden"
         >
           <ul className="flex flex-col">
             {navLinks.map((l) => (

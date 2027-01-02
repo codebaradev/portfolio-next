@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { Check, Mail } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import ElectricBorder from "@/components/ElectricBorder";
@@ -15,8 +16,39 @@ const EarthHorizon = dynamic(() => import("@/components/EarthHorizon"), {
 export function Contact() {
   const { contact } = useContent().t;
   const { copied, copy } = useCopy();
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [showEarth, setShowEarth] = useState(false);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShowEarth(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <Section id="contact" background={<EarthHorizon />}>
+    <Section
+      id="contact"
+      background={
+        <>
+          <div
+            ref={sentinelRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+          />
+          {showEarth ? <EarthHorizon /> : null}
+        </>
+      }
+    >
       <AnimatedContent distance={40} duration={0.7}>
           <ElectricBorder color="#B07D4F" speed={0.6} chaos={0.08} borderRadius={18}>
             <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-card p-8 text-center shadow-[0_0_60px_-20px_#B07D4F] sm:p-12">

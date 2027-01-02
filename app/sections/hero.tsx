@@ -1,14 +1,31 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Eyebrow } from "@/components/site";
-import PixelBlast from "@/components/PixelBlast";
 import LogoLoop from "@/components/LogoLoop";
 import { useContent } from "@/lib/i18n";
 import { resolveIcon } from "@/lib/icons";
 
+// Load the WebGL background only on capable desktop viewports.
+const PixelBlast = dynamic(() => import("@/components/PixelBlast"), {
+  ssr: false,
+});
+
 export function Hero() {
   const { hero, profile, services, tickerItems } = useContent().t;
+  const [showPixelBlast, setShowPixelBlast] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(
+      "(min-width: 769px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    const update = () => setShowPixelBlast(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const tickerLogos = tickerItems.map((t) => ({
     node: (
@@ -17,6 +34,7 @@ export function Hero() {
         alt={t.name}
         title={t.name}
         loading="lazy"
+        decoding="async"
         className="size-4 shrink-0"
       />
     ),
@@ -25,16 +43,19 @@ export function Hero() {
   return (
     <section className="hero-beam relative w-full overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <PixelBlast
-          color="#B07D4F"
-          pixelSize={4}
-          patternScale={2}
-          patternDensity={1}
-          speed={0.5}
-          edgeFade={0.5}
-          transparent
-          className="opacity-60"
-        />
+        {showPixelBlast ? (
+          <PixelBlast
+            color="#B07D4F"
+            pixelSize={4}
+            patternScale={2}
+            patternDensity={1}
+            speed={0.5}
+            edgeFade={0.5}
+            transparent
+            antialias={false}
+            className="opacity-60"
+          />
+        ) : null}
       </div>
 
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-4xl flex-col justify-center px-6 py-16 sm:py-24">
@@ -83,6 +104,7 @@ export function Hero() {
                   alt={profile.alt}
                   width={240}
                   height={240}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

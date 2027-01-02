@@ -155,7 +155,20 @@ const useAnimationLoop = (
       };
     }
 
+    let raf = 0;
+    let visible = true;
+    const canRun = () => visible && !document.hidden;
+    const stop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      lastTimestampRef.current = null;
+    };
+    const start = () => {
+      if (!raf && canRun()) raf = requestAnimationFrame(animate);
+    };
     const animate = (timestamp: number) => {
+      raf = 0;
+      if (!canRun()) return;
       if (lastTimestampRef.current === null) {
         lastTimestampRef.current = timestamp;
       }
@@ -179,16 +192,29 @@ const useAnimationLoop = (
         track.style.transform = transformValue;
       }
 
-      rafRef.current = requestAnimationFrame(animate);
+      raf = requestAnimationFrame(animate);
     };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { rootMargin: '100px' }
+    );
+    io.observe(track);
+    const onVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
-    rafRef.current = requestAnimationFrame(animate);
+    start();
 
     return () => {
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
-      }
+      stop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       lastTimestampRef.current = null;
     };
   }, [targetVelocity, seqWidth, seqHeight, isHovered, hoverSpeed, isVertical]);

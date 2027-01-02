@@ -18,11 +18,15 @@ export function About() {
               <img
                 src={profile.image}
                 alt={profile.alt}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover [backface-visibility:hidden]"
               />
               <img
-                src="/assets/damar.jpeg"
+                src="/assets/damar.webp"
                 alt={profile.name}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover [transform:rotateY(180deg)] [backface-visibility:hidden]"
               />
             </div>

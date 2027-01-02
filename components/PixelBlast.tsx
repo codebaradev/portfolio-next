@@ -403,6 +403,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       uEdgeFade: { value: number };
     };
     resizeObserver?: ResizeObserver;
+    cleanup?: () => void;
     raf?: number;
     quad?: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
     timeOffset?: number;
@@ -429,6 +430,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     if (mustReinit) {
       if (threeRef.current) {
         const t = threeRef.current;
+        t.cleanup?.();
         t.resizeObserver?.disconnect();
         cancelAnimationFrame(t.raf!);
         t.quad?.geometry.dispose();
@@ -448,7 +450,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       });
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       container.appendChild(renderer.domElement);
       if (transparent) renderer.setClearAlpha(0);
       else renderer.setClearColor(0x000000, 1);
@@ -582,11 +584,16 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         passive: true
       });
       let raf = 0;
-      const animate = () => {
-        if (autoPauseOffscreen && !visibilityRef.current.visible) {
-          raf = requestAnimationFrame(animate);
-          return;
-        }
+      let stopped = false;
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const canRun = () =>
+        !stopped &&
+        !document.hidden &&
+        !reducedMotionQuery.matches &&
+        !(autoPauseOffscreen && !visibilityRef.current.visible);
+      function animate() {
+        raf = 0;
+        if (!canRun()) return;
         uniforms.uTime.value = timeOffset + clock.getElapsedTime() * speedRef.current;
         if (liquidEffect) {
           const liqEffect = liquidEffect as Effect & { uniforms: Map<string, THREE.Uniform> };
@@ -607,8 +614,42 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
           composer.render();
         } else renderer.render(scene, camera);
         raf = requestAnimationFrame(animate);
+        if (threeRef.current) threeRef.current.raf = raf;
+      }
+      function start() {
+        if (!raf && canRun()) {
+          raf = requestAnimationFrame(animate);
+          if (threeRef.current) threeRef.current.raf = raf;
+        }
+      }
+      function stop() {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          visibilityRef.current.visible = entry.isIntersecting;
+          if (entry.isIntersecting) start();
+          else stop();
+        },
+        { rootMargin: '100px' }
+      );
+      io.observe(container);
+      const onVisibilityChange = () => {
+        if (document.hidden) stop();
+        else start();
       };
-      raf = requestAnimationFrame(animate);
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      const cleanup = () => {
+        stopped = true;
+        stop();
+        io.disconnect();
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+        renderer.domElement.removeEventListener('pointermove', onPointerMove);
+      };
       threeRef.current = {
         renderer,
         scene,
@@ -618,13 +659,15 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         clickIx: 0,
         uniforms,
         resizeObserver: ro,
-        raf,
+        cleanup,
+        raf: 0,
         quad,
         timeOffset,
         composer,
         touch,
         liquidEffect
       };
+      start();
     } else {
       const t = threeRef.current!;
       t.uniforms.uShapeType.value = SHAPE_MAP[variant] ?? 0;
@@ -654,6 +697,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       if (threeRef.current && mustReinit) return;
       if (!threeRef.current) return;
       const t = threeRef.current;
+      t.cleanup?.();
       t.resizeObserver?.disconnect();
       cancelAnimationFrame(t.raf!);
       t.quad?.geometry.dispose();
